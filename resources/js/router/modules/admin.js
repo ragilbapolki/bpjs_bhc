@@ -27,6 +27,12 @@ const adminRoutes = {
       name: 'UserList',
       meta: {title: 'users', bootstrapIcon: 'people', permissions: ['manage user']},
     },
+    {
+      path: 'rekam',
+      component: () => import('@/views/rekam-medis/List.vue'),
+      name: 'RekamMedisList',
+      meta: {title: 'Rekam Medis', bootstrapIcon: 'file-medical', permissions: ['manage user']},
+    },
     /** Role and permission */
     {
       path: 'roles',

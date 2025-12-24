@@ -2,6 +2,7 @@
 
 use App\Models\Acl;
 use Illuminate\Contracts\Routing\Registrar as RouteContract;
+use App\Http\Controllers\Api\RekamMedisController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -36,6 +37,22 @@ Route::namespace('Api')->group(function() {
 
         Route::get('roles/{role}/permissions', 'RoleController@permissions')->middleware('permission:' . Acl::PERMISSION_PERMISSION_MANAGE);
         Route::get('requests', 'RequestController@index');
+
+        Route::prefix('rekam-medis')->group(function () {
+            Route::get('/', [RekamMedisController::class, 'index']);
+            Route::post('/', [RekamMedisController::class, 'store']);
+            Route::get('/{id}', [RekamMedisController::class, 'show']);
+            Route::put('/{id}', [RekamMedisController::class, 'update']);
+            Route::delete('/{id}', [RekamMedisController::class, 'destroy']);
+
+            Route::get('/validation/{id}', [RekamMedisController::class, 'checkValidation']);
+        });
+
+        Route::prefix('rekam-medis-histori')->group(function () {
+            Route::post('/', [RekamMedisController::class, 'storeHistori']);
+
+            Route::get('/{rekam_medis_id}', [RekamMedisController::class, 'getHistori']);
+        });
     });
 });
 

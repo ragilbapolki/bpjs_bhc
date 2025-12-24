@@ -97,7 +97,11 @@ class User extends Authenticatable
 
     public function getSexFormatAttribute()
     {
-        return self::sexMap[$this->sex];
+        if ($this->sex === null || $this->sex === '') {
+            return '-';
+        }
+
+        return self::sexMap[$this->sex] ?? '-';
     }
 
     public function getAgeAttribute()
@@ -136,4 +140,6 @@ class User extends Authenticatable
 
         return false;
     }
+
+
 }
